@@ -1,0 +1,41 @@
+##grflangid 0x01
+
+lang: 7F
+
+STR_GRF_NAME :Invisible Leading Engine 0.3.0
+STR_GRF_DESCRIPTION :Enables overriding NewGRF coupling restrictions, and push-pull limitations. Now supports all vanilla railtypes, as well as narrow gauge, metro, and vactrain. Coded and (not) drawn by Emperor Jake, licensed under GPLv2.
+
+STR_NAME_BLANK_RAIL        :Invisible Leading Engine (Rail)
+STR_NAME_POWER_RAIL        :Invisible Power Booster (Rail)
+STR_NAME_ANTIW_RAIL        :Invisible Anti-Leading Wagon (Rail)
+
+STR_NAME_BLANK_MONO        :Invisible Leading Engine (Monorail)
+STR_NAME_POWER_MONO        :Invisible Power Booster (Monorail)
+STR_NAME_ANTIW_MONO        :Invisible Anti-Leading Wagon (Monorail)
+
+STR_NAME_BLANK_MGLV        :Invisible Leading Engine (Maglev)
+STR_NAME_POWER_MGLV        :Invisible Power Booster (Maglev)
+STR_NAME_ANTIW_MGLV        :Invisible Anti-Leading Wagon (Maglev)
+
+STR_NAME_BLANK_METR        :Invisible Leading Engine (Metro)
+STR_NAME_POWER_METR        :Invisible Power Booster (Metro)
+STR_NAME_ANTIW_METR        :Invisible Anti-Leading Wagon (Metro)
+
+STR_NAME_BLANK_VACT        :Invisible Leading Engine (Vactrain)
+STR_NAME_POWER_VACT        :Invisible Power Booster (Vactrain)
+STR_NAME_ANTIW_VACT        :Invisible Anti-Leading Wagon (Vactrain)
+
+STR_NAME_BLANK_NGRL        :Invisible Leading Engine (Narrow Gauge)
+STR_NAME_POWER_NGRL        :Invisible Power Booster (Narrow Gauge)
+STR_NAME_ANTIW_NGRL        :Invisible Anti-Leading Wagon (Narrow Gauge)
+
+
+
+
+
+
+
+
+STR_NAME_BLANK_POWER  :Activate Invisible Power Booster
+STR_DESC_BLANK_POWER  :Invisible engine with lots of power to give your trains a power boost without ruining their appearance by using more or different locomotives. For eyecandy purposes only.
+

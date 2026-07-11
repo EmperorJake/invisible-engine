@@ -1,0 +1,626 @@
+//This is a Invisible Leading Engine
+
+//TODO Make Vactrain Set Compatible
+
+grf {
+	grfid:	"\4A\44\E8\01";
+	name:	string(STR_GRF_NAME);
+	desc:	string(STR_GRF_DESCRIPTION);
+	version:	5;
+	min_compatible_version:	5;
+	param {
+		enable_blank_power {
+			type:    bool;
+			name: string(STR_NAME_BLANK_POWER);
+			desc: string(STR_DESC_BLANK_POWER);
+			bit: 1;
+		}
+	}
+}
+
+railtypetable {
+	RAIL, ELRL, MTRO, MONO, MGLV, VACT, NAAN
+}
+
+
+//train look nice thing
+traininfo_y_offset = 2;
+train_width_32_px = 1;
+
+
+spriteset(blank_set, "blank.png") { 
+	[001,1, 08, 24,  -3, -12, 0]
+	[010,1, 22, 20, -14, -12, 0]
+	[033,1, 32, 16, -14, -12, 0]
+	[066,1, 22, 20,  -6, -12, 0]
+	[089,1, 08, 24,  -3, -12, 0]
+	[098,1, 22, 20, -14, -12, 0]
+	[121,1, 32, 16, -14, -12, 0]
+	[154,1, 22, 20,  -6, -12, 0] 
+	}
+
+spriteset(blank_set_depot, "blank-depot.png") { 
+    [1, 1,  6, 12, -17, -8]
+	}
+
+spriteset(power_set_depot, "power-depot.png") {
+		[1, 1,  6, 12, -17, -8]
+	}
+
+spriteset(antiw_set_depot, "antiw-depot.png") {
+		[1, 1,  6, 12, -17, -8]
+	}
+
+
+
+spriteset(blank_set_purchase, "blank-purchase.png") {
+	[1, 1,  40, 12, -16, -8]
+	}
+
+spriteset(power_set_purchase, "power-purchase.png") {
+	[1, 1,  40, 12, -16, -8]
+	}
+
+spriteset(antiw_set_purchase, "antiw-purchase.png") {
+	[1, 1,  40, 12, -16, -8]
+	}
+
+
+switch (FEAT_TRAINS, SELF, blank_depot_switch, vehicle_is_in_depot) {
+	0: blank_set;
+	1: blank_set_depot;
+    CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, power_depot_switch, vehicle_is_in_depot) {
+	0: blank_set;
+	1: power_set_depot;
+	CB_FAILED;
+}
+
+switch (FEAT_TRAINS, SELF, antiw_depot_switch, vehicle_is_in_depot) {
+	0: blank_set;
+	1: antiw_set_depot;
+	CB_FAILED;
+}
+
+item(FEAT_TRAINS, blank_engine_rail, 1001) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_RAIL);
+		climates_available: ALL_CLIMATES;
+		track_type:         RAIL;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_DIESEL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+   	 	cost_factor: 0;
+   		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+		}
+		graphics {                          
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+		}
+}
+
+item(FEAT_TRAINS, blank_engine_mono, 1002) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_MONO);
+		climates_available: ALL_CLIMATES;
+		track_type:         MONO;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MONORAIL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+	}
+}
+
+item(FEAT_TRAINS, blank_engine_maglev, 1003) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_MGLV);
+		climates_available: ALL_CLIMATES;
+		track_type:         MGLV;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MAGLEV;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+   	 	cost_factor: 0;
+   		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+		}
+		graphics {                          
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+		}
+}
+
+item(FEAT_TRAINS, blank_engine_metro, 1004) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_METR);
+		climates_available: ALL_CLIMATES;
+		track_type:         MTRO;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_ELECTRIC;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+   	 	cost_factor: 0;
+   		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+		}
+		graphics {                          
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+		}
+}
+
+item(FEAT_TRAINS, blank_engine_vactrain, 1005) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_VACT);
+		climates_available: ALL_CLIMATES;
+		track_type:         VACT;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MAGLEV;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+	}
+}
+
+
+item(FEAT_TRAINS, blank_engine_ng, 1006) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_BLANK_NGRL);
+		climates_available: ALL_CLIMATES;
+		track_type:         NAAN;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              1 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_DIESEL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: blank_depot_switch;
+		purchase: blank_set_purchase;
+	}
+}
+
+
+//power boosters
+
+if (enable_blank_power) {
+item(FEAT_TRAINS, blank_power_rail, 2001) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_POWER_RAIL);
+		climates_available: ALL_CLIMATES;
+		track_type:         RAIL;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              8000 hp;
+		weight: 50;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_DIESEL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.7;
+   	 	cost_factor: 0;
+   		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+		}
+		graphics {                          
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+if (enable_blank_power) {
+	item(FEAT_TRAINS, blank_power_mono, 2002) {
+		property {
+			sprite_id:          SPRITE_ID_NEW_TRAIN;
+			misc_flags:         bitmask(TRAIN_FLAG_2CC);
+			name:               string(STR_NAME_POWER_MONO);
+			climates_available: ALL_CLIMATES;
+			track_type:         MONO;
+			introduction_date:  date(0,1,1);
+			model_life:         VEHICLE_NEVER_EXPIRES;
+			speed:              9000 km/h;
+			power:              12000 hp;
+			weight: 50;
+			dual_headed:        0;
+			engine_class:       ENGINE_CLASS_MONORAIL;
+			visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+			tractive_effort_coefficient:    0.7;
+			cost_factor: 0;
+			running_cost_factor: 0;
+			vehicle_life: 99;
+			cargo_capacity:     0;
+			length: 1;
+
+		}
+		graphics {
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+if (enable_blank_power) {
+	item(FEAT_TRAINS, blank_power_maglev, 2003) {
+		property {
+			sprite_id:          SPRITE_ID_NEW_TRAIN;
+			misc_flags:         bitmask(TRAIN_FLAG_2CC);
+			name:               string(STR_NAME_POWER_MGLV);
+			climates_available: ALL_CLIMATES;
+			track_type:         MGLV;
+			introduction_date:  date(0,1,1);
+			model_life:         VEHICLE_NEVER_EXPIRES;
+			speed:              9000 km/h;
+			power:              16000 hp;
+			weight: 50;
+			dual_headed:        0;
+			engine_class:       ENGINE_CLASS_MAGLEV;
+			visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+			tractive_effort_coefficient:    0.7;
+			cost_factor: 0;
+			running_cost_factor: 0;
+			vehicle_life: 99;
+			cargo_capacity:     0;
+			length: 1;
+
+		}
+		graphics {
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+
+
+if (enable_blank_power) {
+item(FEAT_TRAINS, blank_power_metro, 2004) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_POWER_METR);
+		climates_available: ALL_CLIMATES;
+		track_type:         MTRO;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              8000 hp;
+		weight: 50;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_ELECTRIC;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.7;
+   	 	cost_factor: 0;
+   		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+		}
+		graphics {                          
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+if (enable_blank_power) {
+	item(FEAT_TRAINS, blank_power_vactrain, 2005) {
+		property {
+			sprite_id:          SPRITE_ID_NEW_TRAIN;
+			misc_flags:         bitmask(TRAIN_FLAG_2CC);
+			name:               string(STR_NAME_POWER_VACT);
+			climates_available: ALL_CLIMATES;
+			track_type:         VACT;
+			introduction_date:  date(0,1,1);
+			model_life:         VEHICLE_NEVER_EXPIRES;
+			speed:              9000 km/h;
+			power:              32000 hp;
+			weight: 50;
+			dual_headed:        0;
+			engine_class:       ENGINE_CLASS_MAGLEV;
+			visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+			tractive_effort_coefficient:    0.7;
+			cost_factor: 0;
+			running_cost_factor: 0;
+			vehicle_life: 99;
+			cargo_capacity:     0;
+			length: 1;
+
+		}
+		graphics {
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+if (enable_blank_power) {
+	item(FEAT_TRAINS, blank_power_ng, 2006) {
+		property {
+			sprite_id:          SPRITE_ID_NEW_TRAIN;
+			misc_flags:         bitmask(TRAIN_FLAG_2CC);
+			name:               string(STR_NAME_POWER_NGRL);
+			climates_available: ALL_CLIMATES;
+			track_type:         NAAN;
+			introduction_date:  date(0,1,1);
+			model_life:         VEHICLE_NEVER_EXPIRES;
+			speed:              9000 km/h;
+			power:              8000 hp;
+			weight: 50;
+			dual_headed:        0;
+			engine_class:       ENGINE_CLASS_DIESEL;
+			visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+			tractive_effort_coefficient:    0.7;
+			cost_factor: 0;
+			running_cost_factor: 0;
+			vehicle_life: 99;
+			cargo_capacity:     0;
+			length: 1;
+
+		}
+		graphics {
+		default: power_depot_switch;
+		purchase: power_set_purchase;
+		}
+	}
+}
+
+//anti-leading wagons
+
+item(FEAT_TRAINS, anti_wagon_rail, 3001) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_RAIL);
+		climates_available: ALL_CLIMATES;
+		track_type:         RAIL;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_DIESEL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
+
+item(FEAT_TRAINS, anti_wagon_mono, 3002) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_MONO);
+		climates_available: ALL_CLIMATES;
+		track_type:         MONO;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MONORAIL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
+
+item(FEAT_TRAINS, anti_wagon_maglev, 3003) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_MGLV);
+		climates_available: ALL_CLIMATES;
+		track_type:         MGLV;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MAGLEV;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
+
+item(FEAT_TRAINS, anti_wagon_metro, 3004) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_METR);
+		climates_available: ALL_CLIMATES;
+		track_type:         MTRO;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_ELECTRIC;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
+
+item(FEAT_TRAINS, anti_wagon_vactrain, 3005) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_VACT);
+		climates_available: ALL_CLIMATES;
+		track_type:         VACT;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_MAGLEV;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
+
+
+item(FEAT_TRAINS, anti_wagon_ng, 3006) {
+	property {
+		sprite_id:          SPRITE_ID_NEW_TRAIN;
+		misc_flags:         bitmask(TRAIN_FLAG_2CC);
+		name:               string(STR_NAME_ANTIW_NGRL);
+		climates_available: ALL_CLIMATES;
+		track_type:         NAAN;
+		introduction_date:  date(0,1,1);
+		model_life:         VEHICLE_NEVER_EXPIRES;
+		speed:              9000 km/h;
+		power:              0 hp;
+		weight: 1;
+		dual_headed:        0;
+		engine_class:       ENGINE_CLASS_DIESEL;
+		visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
+		tractive_effort_coefficient:    0.0;
+		cost_factor: 0;
+		running_cost_factor: 0;
+		vehicle_life: 99;
+		cargo_capacity:     0;
+		length: 1;
+	}
+	graphics {
+		default: antiw_depot_switch;
+		purchase: antiw_set_purchase;
+	}
+}
